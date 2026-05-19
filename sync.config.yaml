@@ -1,0 +1,55 @@
+source:
+  owner: halomedical
+  repo: genesis
+  branch: admin-agent
+
+state:
+  filePath: .state/last-synced-sha.json
+  advanceStateOnManualReview: true
+
+targets:
+  - name: halo-components-admin-agent
+    owner: halomedical
+    repo: halo-components
+    baseBranch: main
+    mappings:
+      - sourcePrefix: agents/admin-agent/
+        targetPrefix: agents/admin-agent/
+      - sourcePrefix: admin-agent/
+        targetPrefix: agents/admin-agent/
+    allowedTargetPrefixes:
+      - agents/admin-agent/
+    blockedTargetPrefixes:
+      - agents/billing-agent/
+      - agents/scribe-agent/
+      - agents/orchestrator-agent/
+      - specialty-components/
+    createDraftPr: false
+    pr:
+      titlePrefix: "chore(sync)"
+      scope: "admin-agent"
+      labels:
+        - automated-sync
+        - needs-review
+
+  - name: halo-genesis-core-sync
+    owner: halomedical
+    repo: halo-genesis
+    baseBranch: main
+    mappings:
+      - sourcePrefix: server/
+        targetPrefix: server/
+      - sourcePrefix: src/
+        targetPrefix: src/
+      - sourcePrefix: registry/
+        targetPrefix: registry/
+    blockedTargetPrefixes:
+      - agents/
+      - specialty-components/
+    createDraftPr: false
+    pr:
+      titlePrefix: "chore(sync)"
+      scope: "admin-agent-core"
+      labels:
+        - automated-sync
+        - needs-review

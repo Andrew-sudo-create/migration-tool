@@ -1,0 +1,17 @@
+{
+  "name": "repo-sync-transformer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Policy-driven cross-repo sync and transform tool",
+  "type": "module",
+  "scripts": {
+    "sync": "node src/index.js",
+    "sync:init-latest": "node src/index.js --init-latest",
+    "check": "node --check src/index.js"
+  },
+  "dependencies": {
+    "@octokit/rest": "^22.0.0",
+    "minimatch": "^10.0.1",
+    "yaml": "^2.8.1"
+  }
+}
